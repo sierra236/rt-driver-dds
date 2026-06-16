@@ -1,0 +1,16 @@
+test_id,scenario,expected_output,actual_output,result,notes
+1,normal face - good lighting,AWAKE,AWAKE,success,Normal indoor lighting with face clearly visible
+2,normal face - slight head movement,AWAKE,AWAKE,success,Small natural head movements while looking at camera
+3,eyes closed for 2 seconds,DROWSY,DROWSY,success,Both eyes closed firmly for approximately 2 seconds
+4,eyes closed for 3 seconds,DROWSY,DROWSY,success,Extended eye closure - alert triggered after 1.5s
+5,one eye closed (winking),AWAKE,AWAKE,success,Single eye closure should not trigger alert due to averaging
+6,yawning - mouth wide open,DROWSY,DROWSY,success,Mouth opened wide for approximately 1.5 seconds
+7,mouth slightly open (talking),AWAKE,AWAKE,success,Normal mouth opening for talking should not trigger alert
+8,head tilted down,DROWSY,DROWSY,success,Head tilted significantly downward toward chest
+9,no face - turned away,NO FACE DETECTED,NO FACE DETECTED,success,User turned completely away from camera
+10,no face - hand covering face,NO FACE DETECTED,NO FACE DETECTED,success,Face fully covered with hand
+11,normal face - low light,AWAKE,DROWSY,fail,Poor lighting caused lower EAR reading - false positive
+12,yawning + eyes closed,DROWSY,DROWSY,success,Multiple drowsiness signs detected simultaneously
+13,glasses - normal face,AWAKE,AWAKE,success,Face detection works with glasses
+14,quick eye blink,AWAKE,AWAKE,success,Brief blinks do not trigger alert due to time threshold
+15,head slightly tilted,AWAKE,AWAKE,success,Minor head tilt should not trigger head-down alert
